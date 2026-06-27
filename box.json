@@ -1,25 +1,25 @@
 {
-    "name" : "FW/1 Commands",
-    "slug" : "fw1-commands",
-    "version" : "2.1.1",
-    "author" : "Tony Junkes - @cfchef",
-    "location" : "https://github.com/framework-one/fw1-commands/archive/master.zip",
-    "Homepage" : "https://github.com/framework-one/fw1-commands",
-    "Documentation" : "https://github.com/framework-one/fw1-commands/blob/master/README.md",
+    "name" : "Ziggy MVC Commands",
+    "slug" : "ziggy-commands",
+    "version" : "5.0.0",
+    "author" : "South of Shasta - @southofshasta",
+    "location" : "https://github.com/ZiggyMVC/ziggy-commands/archive/main.zip",
+    "Homepage" : "https://github.com/ZiggyMVC/ziggy-commands",
+    "Documentation" : "https://github.com/ZiggyMVC/ziggy-commands/blob/main/README.md",
     "Repository" : {
-        "type" : "git", "URL" : "https://github.com/framework-one/fw1-commands.git"
+        "type" : "git", "URL" : "https://github.com/ZiggyMVC/ziggy-commands.git"
     },
-    "Bugs" : "https://github.com/framework-one/fw1-commands/issues",
-    "shortDescription" : "A collection of CommandBox commands for FW/1.",
-    "description" : "A collection of CommandBox commands for FW/1.",
-    "instructions" : "https://github.com/framework-one/fw1-commands/blob/master/README.md",
-    "changelog" : "https://github.com/framework-one/fw1-commands/commits/master",
+    "Bugs" : "https://github.com/ZiggyMVC/ziggy-commands/issues",
+    "shortDescription" : "A collection of CommandBox commands for Ziggy MVC.",
+    "description" : "A collection of CommandBox commands for Ziggy MVC.",
+    "instructions" : "https://github.com/ZiggyMVC/ziggy-commands/blob/main/README.md",
+    "changelog" : "https://github.com/ZiggyMVC/ziggy-commands/commits/main",
     "type" : "commandbox-modules",
-    "keywords" : [ "fw1", "framework one", "commandbox", "commands" ],
+    "keywords" : [ "ziggy", "ziggymvc", "ziggy-mvc", "fw1", "framework one", "commandbox", "commands" ],
     "private" : "false",
     "License" : [
         { "type" : "MIT" }
     ],
-    "Contributors" : [ {"name": "Contributors List", "url": "https://github.com/framework-one/fw1-commands/graphs/contributors"} ],
+    "Contributors" : [ {"name": "Contributors List", "url": "https://github.com/ZiggyMVC/ziggy-commands/graphs/contributors"} ],
     "ignore" : [ "*.md", "*.txt" ]
 }
