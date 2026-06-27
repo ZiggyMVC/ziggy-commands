@@ -1,5 +1,8 @@
-# Ziggy MVC Commands
+# Ziggy Commands
 ### A collection of CommandBox commands for working with Ziggy MVC
+
+Ziggy Commands is based on the FW1-Commands project (https://github.com/framework-one/fw1-commands), originally created for Framework-1 (https://github.com/framework-one/fw1) and then forked by South of Shasta (https://southofshasta.com/) and other members of the CFML community. Extra special thanks to Sean Corfield, the original creater or FW/1.
+
 
 ## Installation
 
@@ -187,4 +190,5 @@ By default this option is set to `true` but can be altered like so: `ziggy creat
 > _Create in specified directory._ - `ziggy create subsystem mysubsystem my/subsystems`
 
 <br>
+
 
