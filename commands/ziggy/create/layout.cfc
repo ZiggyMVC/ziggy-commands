@@ -1,17 +1,17 @@
 /**
-* Create a new layout in an existing FW/1 application.
+* Create a new layout in an existing Ziggy application.
 * .
 * {code:bash}
-* fw1 create layout myLayout
+* ziggy create layout myLayout
 * {code}
 * .
 * By default, the layout will be created in /layouts but can be overridden.
 * .
 * {code:bash}
-* fw1 create layout myLayout my/directory
+* ziggy create layout myLayout my/directory
 * {code}
 */
-component displayname="FW/1 Create Layout Command"
+component displayname="Ziggy Create Layout Command"
 	excludeFromHelp=false
 {
 	/**

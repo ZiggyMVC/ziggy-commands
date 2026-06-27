@@ -1,21 +1,21 @@
 /**
-* Create a individual FW/1 subsystem skeleton structure.
+* Create a individual Ziggy MVC subsystem skeleton structure.
 * .
 * {code:bash}
-* fw1 create subsystem mySubsystem
+* ziggy create subsystem mySubsystem
 * {code}
 * .
 * By default, the subsystem will be created in the current working directory
 * but can be overridden.
 * .
 * {code:bash}
-* fw1 create subsystem mySubsystem my/directory
+* ziggy create subsystem mySubsystem my/directory
 * {code}
 */
-component displayname="FW/1 Create Subsystem Command"
+component displayname="Ziggy Create Subsystem Command"
 	excludeFromHelp=false
 {
-	property name="settings" inject='commandbox:moduleSettings:fw1-commands';
+	property name="settings" inject='commandbox:moduleSettings:ziggy-commands';
 	
 	/**
 	* @name.hint The name of the subsystem being created.

@@ -1,38 +1,38 @@
 /**
-* Create a new bean in an existing FW/1 application.
+* Create a new bean in an existing Ziggy application.
 * .
 * {code:bash}
-* fw1 create bean MyBean
+* ziggy create bean MyBean
 * {code}
 * .
 * The command can also take a list of beans.
 * .
 * {code:bash}
-* fw1 create bean MyBean,MyOtherBean
+* ziggy create bean MyBean,MyOtherBean
 * {code}
 * .
 * By default, the bean will be created in "/model/beans" but can be
 * overridden.
 * .
 * {code:bash}
-* fw1 create bean MyBean myDirectory
+* ziggy create bean MyBean myDirectory
 * {code}
 * .
 * Bean file names are formatted as camel case.
 * This can be altered by setting camelCase to false.
 * .
 * {code:bash}
-* fw1 create bean MyBean /model/beans false
+* ziggy create bean MyBean /model/beans false
 * {code}
 * .
 * Once created, the bean can be opened in your default editor by
 * setting the "open" param to true.
 * .
 * {code:bash}
-* fw1 create bean MyBean --open
+* ziggy create bean MyBean --open
 * {code}
 */
-component displayname="FW/1 Create Bean Command"
+component displayname="Ziggy Create Bean Command"
 	excludeFromHelp=false
 {
 	/**

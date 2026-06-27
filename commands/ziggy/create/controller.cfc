@@ -1,45 +1,45 @@
 // BASED FROM THE COLDBOX "CONTROLLER.CFC" COMMAND - https://github.com/Ortus-Solutions/commandbox/tree/master/src/cfml/commands/coldbox/create
 /**
-* Create a new controller in an existing FW/1 application.
+* Create a new controller in an existing Ziggy application.
 * .
 * {code:bash}
-* fw1 create controller myController 
+* ziggy create controller myController 
 * {code}
 * .
 * By default, only the "default" action is generated but can be overridden to
 * include a list of actions.
 * .
 * {code:bash}
-* fw1 create controller myController list,add,edit,delete
+* ziggy create controller myController list,add,edit,delete
 * {code}
 * .
 * By default, the controller will be created in /controllers but can be
 * overridden.
 * .
 * {code:bash}
-* fw1 create controller myController default my/directory
+* ziggy create controller myController default my/directory
 * {code}
 * .
 * Views are auto-generated in a /views folder by default but can be overridden.
 * .
 * {code:bash}
-* fw1 create controller myController default controllers false
+* ziggy create controller myController default controllers false
 * {code}
 * .
 * The directory for the views can be overridden as well.
 * .
 * {code:bash}
-* fw1 create controller myController default controllers true my/views
+* ziggy create controller myController default controllers true my/views
 * {code}
 * .
 * Once created, the controller can be opened in your default editor by
 * setting the "open" param to true.
 * .
 * {code:bash}
-* fw1 create controller myController --open
+* ziggy create controller myController --open
 * {code}
 */
-component displayname="FW/1 Create Controller Command"
+component displayname="Ziggy Create Controller Command"
 	excludeFromHelp=false
 {
 	/**

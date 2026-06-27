@@ -1,18 +1,18 @@
 // BASED FROM THE COLDBOX "VIEW.CFC" COMMAND - https://github.com/Ortus-Solutions/commandbox/tree/master/src/cfml/commands/coldbox/create
 /**
-* Create a new view in an existing FW/1 application.
+* Create a new view in an existing Ziggy application.
 * .
 * {code:bash}
-* fw1 create view myView
+* ziggy create view myView
 * {code}
 * .
 * By default, the view will be created in /views but can be overridden.
 * .
 * {code:bash}
-* fw1 create view myView my/directory
+* ziggy create view myView my/directory
 * {code}
 */
-component displayname="FW/1 Create View Command"
+component displayname="Ziggy Create View Command"
 	excludeFromHelp=false
 {
 	/**

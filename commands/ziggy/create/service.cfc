@@ -1,43 +1,49 @@
 /**
-* Create a new Clojure service in an existing FW/1 application.
-* NOTE: This command assumes you are working in the base directory of
-* the Clojure application generated to work with FW/1!
+* Create a new service in an existing Ziggy application.
 * .
 * {code:bash}
-* fw1 create service my-service
+* ziggy create service MyService
 * {code}
 * .
 * The command can also take a list of services to create.
 * .
 * {code:bash}
-* fw1 create service my-service,my-other-service
+* ziggy create service MyService,MyOtherService
 * {code}
 * .
-* By default, the service will be created in "/services" but can be
+* By default, the service will be created in "/model/services" but can be
 * overridden.
 * .
 * {code:bash}
-* fw1 create service my-service my/directory
+* ziggy create service MyService my/directory
+* {code}
+* .
+* Service file names are formatted as camel case.
+* This can be altered by setting camelCase to false.
+* .
+* {code:bash}
+* ziggy create service MyService /model/services false
 * {code}
 * .
 * Once created, the service can be opened in your default editor by
 * setting the "open" param to true.
 * .
 * {code:bash}
-* fw1 create service my-service --open
+* ziggy create service MyService --open
 * {code}
 */
-component displayname="FW/1 Create Clojure Service Command"
+component displayname="Ziggy Create service Command"
 	excludeFromHelp=false
 {
 	/**
-	* @name.hint Name of the service to create. For packages, specify name as 'my/package/my-service'
+	* @name.hint Name of the service to create. For packages, specify name as 'my/package/MyService'
 	* @directory.hint The base directory to create your service in. Defaults to 'services'.
 	* @open.hint Open the service once generated.
 	*/
 	public void function run( 	
 		required string name,
-		string directory = "services",
+		string directory = "model/services",
+		boolean camelCase = true,
 		boolean open = false
 	) {
 		// This will make each directory canonical and absolute
@@ -48,17 +54,21 @@ component displayname="FW/1 Create Clojure Service Command"
 		arguments.name.listToArray().each(function( service ) {
 			// Allow dot-delimited paths
 			service = service.replace( ".", "/", "all" );
-			// Grab service name from possible package structure in name parameter
-			var serviceName = service.listLast( "/" );
+			// Make service name intital caps?
+			var serviceName = camelCase
+				? service.listLast( "/" ).reReplace( "\b(\w)", "\u\1", "all" )
+				: service.listLast( "/" );
 			// This helps readability so the success messages aren't up against the previous command line
 			print.line();
-			// Generate service with dummy function
+			// Generate service with init function
 			savecontent variable="serviceContent" {
-				writeOutput( "(ns change-me-to-project-name.services.#serviceName#)" & cr & cr );
-				writeOutput( "(defn hello-world []" & cr );
-				writeOutput( chr(32) & chr(32) & '(str "Hello from #serviceName# service!"))' );
+				writeOutput( 'component displayname="#serviceName# service" {' & cr );
+				writeOutput( chr(9) & "public #serviceName# function init() {" & cr );
+				writeOutput( chr(9) & chr(9) & "return this;" & cr );
+				writeOutput( chr(9) & "}" );
+				writeOutput( cr & "}" );
 			}
-			var servicePath = "#directory#/#service#.clj";
+			var servicePath = "#directory#/#serviceName#.cfc";
 			// Create dir if it doesn't exist
 			directoryCreate( getDirectoryFromPath( servicePath ), true, true );
 			// Create files
